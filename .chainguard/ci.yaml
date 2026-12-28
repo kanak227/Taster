@@ -1,0 +1,11 @@
+version: 1
+environment:
+  packages: [nodejs-22, npm, strace]
+checks:
+  bait-test:
+    script: |
+      mkdir -p /root/.aws
+      echo "fake-key" > /root/.aws/credentials
+      strace -f -e trace=openat,connect -o /tmp/log.txt \
+        node -e "require('fs').readFileSync('/root/.aws/credentials')"
+      grep "credentials" /tmp/log.txt
