@@ -11,7 +11,7 @@ echo '{ "name": "app", "version": "1.0.0" }' > app/package.json
 chown -R "$U" dep app
 (cd dep && plain npm pack --silent) && mv dep/probe-dep-1.0.0.tgz app/
 cd app
-plain npm install ./probe-dep-1.0.0.tgz --ignore-scripts --no-audit --no-fund
+plain npm install ./probe-dep-1.0.0.tgz --ignore-scripts --no-audit --no-fund || { echo "RESULT install=FAILED"; exit 1; }
 R=node_modules/probe-dep/ran.txt
 try() { rm -f "$R"; n=$1; shift; plain "$@"; c=$?; [ -f "$R" ] && s=RAN || s=not-run; echo "RESULT $n=$s exit=$c"; }
 try rebuild npm rebuild probe-dep

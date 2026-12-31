@@ -13,7 +13,7 @@ setup() {
   mkdir -p "$W" "$LOGS"
   chmod 700 "$LOGS"
   chown "$U" "$W"
-  echo "RESULT plain_user=$(plain id -un)"
+  [ "$(plain id -un)" = "$U" ] || { echo "RESULT plain_user=FAILED"; exit 1; }
   echo "RESULT arch=$(uname -m) node=$(node -v) npm=$(npm -v) strace=$(strace -V | head -1)"
 }
 
@@ -30,7 +30,14 @@ watched() {
   clean_env strace -f -y -s 256 $STRACE_EXTRA -u "$U" -e trace="$CALLS" -o "$log" "$@"
 }
 
-# plain COMMAND...   run as the limited user with no strace
-plain() { clean_env su -s /bin/sh -c 'exec "$@"' "$U" sh "$@"; }
+# plain COMMAND...   run as the limited user with no strace.
+# Uses Node, because BusyBox su takes the command's flags as its own.
+plain() {
+  clean_env AS_UID="$(id -u "$U")" node -e '
+    const [cmd, ...args] = process.argv.slice(1), id = Number(process.env.AS_UID);
+    const user = process.getuid ? { uid: id, gid: id } : {};
+    const r = require("child_process").spawnSync(cmd, args, { stdio: "inherit", ...user });
+    process.exit(r.status ?? 1);' -- "$@"
+}
 
 now_ms() { node -p 'Date.now()'; }
