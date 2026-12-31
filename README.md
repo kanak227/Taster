@@ -116,7 +116,7 @@ For an update, the current version runs twice and the new one once. Only what th
 
 ## False alarms
 
-On December 31, 2026, Taster ran on the newest versions of 30 popular packages, and on 10 updates between real versions. The list in `popular/list.json` was fixed before the first run, and no rule or exception was changed afterwards.
+On December 31, 2026, Taster ran on the newest versions of 30 popular packages, and on 10 updates between real versions. The list in `popular/list.json` was fixed before the first run, and no rule was changed to improve these numbers. One rule has changed since, for projects with a build, which none of these have.
 
 | Test | `clean` | `ask` | `blocked` |
 | --- | --- | --- | --- |
@@ -127,13 +127,13 @@ Both `ask` results name something that really happened: `puppeteer` downloads a 
 
 **What this does not show:** each project only installed and imported one package, with the engine's exceptions list empty. It says nothing about malware that Taster misses.
 
-**Full apps are harder.** `taster clone` also ran on four real web and mobile apps. None was `blocked`, but none was `clean` either:
+**Full apps are harder.** `taster clone` also ran on four real web and mobile apps. None was `blocked`, but only one was `clean`:
 
 | App | Verdict | Why |
 | --- | --- | --- |
 | Expo app | `ask` | Expo contacted `api.expo.dev` and `cdp.expo.dev` |
 | Next.js app | `ask` | Next.js contacted `telemetry.nextjs.org`. The build also needs a database address |
-| React app | `untested` | `leaflet` and two other packages could not be imported in Node |
+| React app | `clean` | It was `untested` at first, because `leaflet` and two other packages work only in a browser. The import rule was then changed, and they are now listed as notes |
 | Express app | `untested` | One package comes from a git address, not the npm registry |
 
 Expect to review a new app once and add exceptions for what you accept.

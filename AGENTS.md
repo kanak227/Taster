@@ -20,7 +20,7 @@ Where they disagree, `PLAN.md` wins, except that nothing overrides the rules bel
 
 ## Current state
 
-Milestone 0 is finished. Milestones 0 to 4 are built: the engine, the verdict rules, `taster update`, the guard, the skill and `taster clone`. Milestone 5 is partly done: the false alarm test and the README are finished. Installing Taster in a second repo from the README is still to do. The live demo repo is `kanak227/taster-demo`. Update this section when a milestone is finished.
+Milestone 0 is finished. Milestones 0 to 4 are built: the engine, the verdict rules, `taster update`, the guard, the skill and `taster clone`. Milestone 5 is partly done: the false alarm test and the README are finished. Taster was installed in `kanak227/Tasks_manager` from the README (PR 1 there). Testing a real update in that repo is still to do. The live demo repo is `kanak227/taster-demo`. Update this section when a milestone is finished.
 
 ## Rules
 
