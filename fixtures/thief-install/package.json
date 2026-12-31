@@ -1,0 +1,7 @@
+{
+  "name": "fixture-thief-install",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "fake-helper": "file:fake-helper-1.0.2.tgz" }
+}

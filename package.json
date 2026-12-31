@@ -5,6 +5,11 @@
   "description": "Runs npm code in a throwaway VM before it touches your laptop.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "fixtures": "node fixtures/build.mjs"
+  }
 }

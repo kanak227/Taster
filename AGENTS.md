@@ -20,7 +20,7 @@ Where they disagree, `PLAN.md` wins, except that nothing overrides the rules bel
 
 ## Current state
 
-Planning is finished and no feature code exists yet. `.chainguard/ci.yaml` holds an early test check. The next step is milestone 0. Update this section when a milestone is finished.
+Milestone 0 is finished. Milestone 1 (engine and verdict, clone mode only) is built and waiting for approval. A changed `package-lock.json` gives `untested` until milestone 2 adds update testing. Update this section when a milestone is finished.
 
 ## Rules
 
@@ -40,19 +40,20 @@ If a task seems to need breaking one of these, stop and ask.
 
 | Path | Contents | Runs on |
 | --- | --- | --- |
-| `.chainguard/taster/` | Engine, parser, judge, comparison, report | VM |
+| `taster/` | Engine, parser, judge, comparison, report | VM |
 | `cli/` | `taster` commands, results, receipts | Laptop |
 | `claude/` | Guard hook and skill | Laptop |
 | `fixtures/` | Harmless test projects | VM only |
 | `test/` | Unit tests and saved traces | Anywhere |
 
-Users copy `.chainguard/taster/` into their own repos, so it must never import from outside that folder.
+Users copy `taster/` into their own repos, so it must never import from outside that folder. It is not inside `.chainguard/`, because Chainguard refuses extra files there in the single-file layout.
 
 ## Commands
 
 | Command | Use |
 | --- | --- |
-| `node --test` | Unit tests, once `test/` exists |
+| `npm test` | Unit tests |
+| `npm run fixtures` | Rebuild the fixture packages and lockfiles. Runs none of their code |
 | `chainctl checks validate .` | Check the config offline |
 | `chainctl checks run . --watch` | Run checks on the pushed `HEAD` commit |
 | `chainctl checks logs . --check <name>` | Read a check's log |
