@@ -6,6 +6,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { saveReceipt } from './receipts.mjs';
 import { waitForReport } from './results.mjs';
+import { runner } from './tools.mjs';
 
 /** Only plain "name@version" is accepted, so nothing here can become a shell command. */
 export function parseSpec(spec) {
@@ -19,16 +20,6 @@ export const branchName = ({ name, version }) => `taster/${name.replace(/^@/, ''
 export function current(pkg, lock, name) {
   const wanted = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'].map((k) => pkg?.[k]?.[name]).find(Boolean) ?? null;
   return { exact: /^\d+\.\d+\.\d+[\w.+-]*$/.test(wanted ?? ''), version: lock?.packages?.[`node_modules/${name}`]?.version ?? null };
-}
-
-function tools(cwd) {
-  const call = (cmd, args) => {
-    const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    if (r.error?.code === 'ENOENT') throw new Error(`${cmd} is not installed`);
-    return { ok: r.status === 0, out: (r.stdout ?? '').trim(), err: (r.stderr ?? '').trim() };
-  };
-  const need = (cmd, args, why) => { const r = call(cmd, args); if (!r.ok) throw new Error(`${why}${r.err ? `: ${r.err.split('\n')[0]}` : ''}`); return r.out; };
-  return { git: (...a) => call('git', a), needGit: (why, ...a) => need('git', a, why), needGh: (why, ...a) => need('gh', a, why), gh: (...a) => call('gh', a) };
 }
 
 /** Hash the committed bytes, which are what the VM sees, not the Windows working copy. */
@@ -62,7 +53,7 @@ async function report(t, cwd, prUrl, log) {
 export async function update({ spec, cwd = process.cwd(), dryRun = false, log = console.error }) {
   const wanted = parseSpec(spec);
   if (!wanted) throw new Error('use a package name and version, such as express@5.1.0');
-  const t = tools(cwd);
+  const t = runner(cwd);
   checkRepo(t, cwd);
   if (t.needGit('git status failed', 'status', '--porcelain')) throw new Error('commit or stash your changes first');
   const from = t.needGit('you are not on a branch', 'symbolic-ref', '--short', 'HEAD');
@@ -111,7 +102,7 @@ export async function update({ spec, cwd = process.cwd(), dryRun = false, log = 
 
 /** Read the result for the pull request of the current branch, after a fix is pushed. */
 export async function status({ cwd = process.cwd(), log = console.error }) {
-  const t = tools(cwd);
+  const t = runner(cwd);
   checkRepo(t, cwd);
   const pr = JSON.parse(t.needGh('this branch has no pull request', 'pr', 'view', '--json', 'url,headRefOid'));
   if (pr.headRefOid !== t.needGit('no commit', 'rev-parse', 'HEAD')) throw new Error('push your latest commit first');

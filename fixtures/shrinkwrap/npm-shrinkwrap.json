@@ -1,0 +1,21 @@
+{
+  "name": "fixture-shrinkwrap",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "fixture-shrinkwrap",
+      "version": "1.0.0",
+      "dependencies": {
+        "good-helper": "file:good-helper-1.0.0.tgz"
+      }
+    },
+    "node_modules/good-helper": {
+      "version": "1.0.0",
+      "resolved": "file:good-helper-1.0.0.tgz",
+      "integrity": "sha512-IjvGKv+H5EW4kKSV3y9+xtJZxJDNd3PshCDyIY9oXdEDBvaE1+13jbFr87oQ6jyaAIF+HtsTWHuhmsSU72W6EA==",
+      "hasInstallScript": true
+    }
+  }
+}

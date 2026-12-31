@@ -32,6 +32,8 @@ async function runProject({ target, label, deadline, startSeconds, typecheck = f
     const pkg = readJson(join(target, 'package.json'));
     if (!pkg || typeof pkg !== 'object') input.problems.push({ rule: 'package-json', detail: 'package.json is missing or not valid' });
     input.problems.push(...checkLock(lock?.toString('utf8') ?? null, (p) => vm.readPlain(join(target, p)) !== null));
+    // npm would use this file instead of the one checked above.
+    if (existsSync(join(target, 'npm-shrinkwrap.json'))) input.problems.push({ rule: 'lockfile', detail: 'npm-shrinkwrap.json is not supported. Use package-lock.json' });
     if (input.problems.length) return { input, lockHash, untrustedOutput };
 
     const left = () => Math.floor((deadline - Date.now()) / 1000);

@@ -1,0 +1,7 @@
+{
+  "name": "fixture-thief-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "postinstall": "node setup.js", "start": "node index.js" },
+  "dependencies": { "good-helper": "file:good-helper-1.0.0.tgz" }
+}

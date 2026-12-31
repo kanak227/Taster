@@ -63,6 +63,9 @@ checks:
     script: node fixtures/check.mjs
     foreach:
       - { name: thief-import, vars: { FIXTURE: thief-import } }
+      - { name: thief-project, vars: { FIXTURE: thief-project } }
+      - { name: aws-app, vars: { FIXTURE: aws-app } }
+      - { name: shrinkwrap, vars: { FIXTURE: shrinkwrap } }
       - { name: phone-home, vars: { FIXTURE: phone-home } }
       - { name: crash, vars: { FIXTURE: crash } }
       - { name: liar, vars: { FIXTURE: liar } }
