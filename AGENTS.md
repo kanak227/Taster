@@ -20,7 +20,7 @@ Where they disagree, `PLAN.md` wins, except that nothing overrides the rules bel
 
 ## Current state
 
-Milestone 0 is finished. Milestones 0 to 3 are built: the engine, the verdict rules, `taster update`, the guard and the skill. Next is milestone 4, `taster clone`. The live demo repo is `kanak227/taster-demo`. Update this section when a milestone is finished.
+Milestone 0 is finished. Milestones 0 to 4 are built: the engine, the verdict rules, `taster update`, the guard, the skill and `taster clone`. Next is milestone 5: the false alarm test on 30 packages, and installing Taster in a second repo. The live demo repo is `kanak227/taster-demo`. Update this section when a milestone is finished.
 
 ## Rules
 
@@ -67,6 +67,8 @@ Users copy `taster/` into their own repos, so it must never import from outside 
 - ES modules with the `.mjs` extension.
 - The parser, judge, comparison and guard decision are pure functions: no file, network or clock access.
 - The guard blocks whatever it cannot understand. Every new rule needs commands that must be blocked and commands that must be allowed in `test/guard.test.mjs`.
+- `cli/clone.mjs` handles hostile projects. It copies git objects into the lab and never checks files out there. Never run git, npm or an editor inside a quarantined project in any other way.
+- After changing `taster/`, run `taster init` to update the lab. `clone` refuses to use an older engine.
 - Start programs with an argument list, never a shell string built from target data.
 - Clean every target value before output: remove control characters and line breaks, and limit it to 200 characters. Error extracts go in `untrustedOutput`, limited to 2,000 characters.
 - Never print raw target output in a check. A line starting with `::` becomes a fake annotation.
