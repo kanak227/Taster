@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { branchName, current, parseSpec } from '../cli/update.mjs';
-import { actsOnOpen, parseRepo, unsafeToResolve } from '../cli/clone.mjs';
+import { actsOnOpen, parseRepo, pushProblem, unsafeToResolve } from '../cli/clone.mjs';
 import { crossCheck, tasterState, verifyReport } from '../cli/results.mjs';
 
 test('accepts plain package specs only', () => {
@@ -89,4 +89,9 @@ test('npm may only resolve plain registry versions on this computer', () => {
 test('points out files that act when a folder is opened', () => {
   const paths = ['CLAUDE.md', 'docs/AGENTS.md', '.claude/settings.json', '.vscode/tasks.json', '.mcp.json', '.envrc'];
   assert.deepEqual(actsOnOpen([...paths, 'src/index.js', 'README.md', 'claude.js']), paths);
+});
+test('a failed push is only blamed on a secret when GitHub says so', () => {
+  assert.match(pushProblem('remote: error: GH013: Repository rule violations found\nremote: - Push cannot contain secrets'), /real secret/);
+  assert.match(pushProblem('remote: error: GH001: Large files detected.'), /too large/);
+  assert.doesNotMatch(pushProblem('error: RPC failed; HTTP 401 curl 22\nfatal: the remote end hung up unexpectedly'), /secret|large/);
 });

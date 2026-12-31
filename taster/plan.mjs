@@ -20,10 +20,10 @@ export function checkLock(lockText, hasFile = () => false) {
     let why = null;
     if (!path.startsWith('node_modules/') || entry?.link) why = 'is a workspace or linked folder, which is not supported yet';
     else if (typeof from !== 'string') why = 'does not say where it comes from';
-    else if (!entry.integrity) why = 'has no integrity hash';
     else if (local !== null) {
       if (local.startsWith('..') || local.startsWith('/') || /^[a-z]:/i.test(local) || !hasFile(local)) why = 'points to a file outside the project';
     } else if (!from.startsWith(REGISTRY)) why = 'does not come from the npm registry';
+    if (!why && !entry.integrity) why = 'has no integrity hash';
     if (why) problems.push({ rule: 'package-source', detail: `${path.replace(/^node_modules\//, '')} ${why}` });
   }
   return problems.slice(0, 20);

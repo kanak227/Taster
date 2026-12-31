@@ -33,6 +33,13 @@ export function unsafeToResolve(pkg) {
 /** Files that editors, shells and coding agents may obey as soon as a folder is opened. */
 export const actsOnOpen = (paths) => paths.filter((p) => /(^|\/)(\.claude|\.cursor|\.vscode|\.idea|\.devcontainer|\.gemini|\.codex)\/|(^|\/)(CLAUDE(\.local)?\.md|AGENTS\.md|GEMINI\.md|\.mcp\.json|\.cursorrules|\.windsurfrules|\.envrc)$/i.test(p));
 
+/** Say why a push to the lab failed, without guessing. */
+export function pushProblem(error) {
+  if (/GH013|push protection|secret/i.test(error)) return 'GitHub refused the copy for the lab, because it contains something that looks like a real secret';
+  if (/GH001|large files|exceeds/i.test(error)) return 'GitHub refused the copy for the lab, because a file is too large';
+  return 'the copy could not be sent to the lab. Check your connection and GitHub sign-in, then try again';
+}
+
 const local = (verdict, rule, detail, output) => ({
   schema: 1, mode: 'clone', verdict, lockHash: null, hosts: [], notes: [],
   findings: [{ level: verdict, rule, package: null, phase: null, detail }],
@@ -125,7 +132,7 @@ export async function clone({ source, folder, keep = false, cwd = process.cwd(),
     const tested = commit(lab, `Test ${source.owner}/${source.name}`);
     const branch = `clone/${label}`;
     const push = lab.t.git('push', '-q', 'origin', `${tested}:refs/heads/${branch}`);
-    if (!push.ok) return stop(local('untested', 'push', 'GitHub refused the copy for the lab. It may be too large, or contain something that looks like a real secret', push.err));
+    if (!push.ok) return stop(local('untested', 'push', pushProblem(push.err), push.err));
     pushed = branch;
 
     log('Testing it in the VM.');

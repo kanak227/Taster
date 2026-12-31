@@ -47,7 +47,8 @@ export function openLab(repo, url = `https://github.com/${repo}.git`) {
   const dir = mkdtempSync(join(tmpdir(), 'taster-lab-'));
   const t = runner(dir);
   t.needGit('git init failed', 'init', '-q', '-b', 'taster-work');
-  for (const [k, v] of [['core.autocrlf', 'false'], ['core.longpaths', 'true'], ['gc.auto', '0']]) t.needGit('git config failed', 'config', k, v);
+  // Git can only resend a push after a sign-in challenge if all of it fits in this buffer.
+  for (const [k, v] of [['http.postBuffer', '157286400'], ['core.autocrlf', 'false'], ['core.longpaths', 'true'], ['gc.auto', '0']]) t.needGit('git config failed', 'config', k, v);
   t.needGit('git remote failed', 'remote', 'add', 'origin', url);
   const found = t.git('fetch', '-q', '--depth', '1', 'origin', 'main:refs/remotes/origin/main').ok;
   return { dir, t, repo, base: found ? t.needGit('no main branch', 'rev-parse', 'origin/main') : null, close: () => rmSync(dir, { recursive: true, force: true, maxRetries: 5 }) };

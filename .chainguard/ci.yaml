@@ -74,3 +74,66 @@ checks:
       - { name: update-breaks, vars: { FIXTURE: update-breaks } }
       - { name: update-fixed, vars: { FIXTURE: update-fixed } }
       - { name: test-edit, vars: { FIXTURE: test-edit } }
+
+  # The false alarm test. Runs only when asked: chainctl checks run . --check popular-table
+  popular:
+    timeout: 15m
+    description: Runs Taster on one popular package or update, to find false alarms. Worth running after a change to the rules.
+    when: { requested: true }
+    network:
+      egress: [registry.npmjs.org]
+    outputs:
+      result: { path: out-popular }
+    script: node popular/test.mjs
+    parallelism: 10
+    foreach:
+      - { name: package-esbuild, vars: { POPULAR: "package:esbuild" } }
+      - { name: package-sharp, vars: { POPULAR: "package:sharp" } }
+      - { name: package-bcrypt, vars: { POPULAR: "package:bcrypt" } }
+      - { name: package-core-js, vars: { POPULAR: "package:core-js" } }
+      - { name: package-better-sqlite3, vars: { POPULAR: "package:better-sqlite3" } }
+      - { name: package-puppeteer, vars: { POPULAR: "package:puppeteer" } }
+      - { name: package-swc-core, vars: { POPULAR: "package:@swc/core" } }
+      - { name: package-protobufjs, vars: { POPULAR: "package:protobufjs" } }
+      - { name: package-canvas, vars: { POPULAR: "package:canvas" } }
+      - { name: package-nodemon, vars: { POPULAR: "package:nodemon" } }
+      - { name: package-express, vars: { POPULAR: "package:express" } }
+      - { name: package-react, vars: { POPULAR: "package:react" } }
+      - { name: package-lodash, vars: { POPULAR: "package:lodash" } }
+      - { name: package-axios, vars: { POPULAR: "package:axios" } }
+      - { name: package-typescript, vars: { POPULAR: "package:typescript" } }
+      - { name: package-webpack, vars: { POPULAR: "package:webpack" } }
+      - { name: package-eslint, vars: { POPULAR: "package:eslint" } }
+      - { name: package-prettier, vars: { POPULAR: "package:prettier" } }
+      - { name: package-jest, vars: { POPULAR: "package:jest" } }
+      - { name: package-vite, vars: { POPULAR: "package:vite" } }
+      - { name: package-next, vars: { POPULAR: "package:next" } }
+      - { name: package-zod, vars: { POPULAR: "package:zod" } }
+      - { name: package-chalk, vars: { POPULAR: "package:chalk" } }
+      - { name: package-commander, vars: { POPULAR: "package:commander" } }
+      - { name: package-dotenv, vars: { POPULAR: "package:dotenv" } }
+      - { name: package-mongoose, vars: { POPULAR: "package:mongoose" } }
+      - { name: package-pg, vars: { POPULAR: "package:pg" } }
+      - { name: package-socket-io, vars: { POPULAR: "package:socket.io" } }
+      - { name: package-winston, vars: { POPULAR: "package:winston" } }
+      - { name: package-fastify, vars: { POPULAR: "package:fastify" } }
+      - { name: update-express, vars: { POPULAR: "update:express" } }
+      - { name: update-axios, vars: { POPULAR: "update:axios" } }
+      - { name: update-esbuild, vars: { POPULAR: "update:esbuild" } }
+      - { name: update-typescript, vars: { POPULAR: "update:typescript" } }
+      - { name: update-zod, vars: { POPULAR: "update:zod" } }
+      - { name: update-chalk, vars: { POPULAR: "update:chalk" } }
+      - { name: update-prettier, vars: { POPULAR: "update:prettier" } }
+      - { name: update-webpack, vars: { POPULAR: "update:webpack" } }
+      - { name: update-sharp, vars: { POPULAR: "update:sharp" } }
+      - { name: update-core-js, vars: { POPULAR: "update:core-js" } }
+  popular-table:
+    timeout: 5m
+    description: Collects the false alarm results into one table. Request this to run the whole test.
+    when: { requested: true }
+    inputs:
+      - path: in-popular
+        from: { check: popular, output: result }
+    outputs:
+      table: { path: out-table }
+    script: node popular/collect.mjs

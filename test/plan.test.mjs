@@ -63,3 +63,10 @@ test('step status is ok only with proof', () => {
   assert.equal(s({ expect: ['y'] }), 'script-not-seen');
   for (const t of [null, { ...trace, unparsed: 1 }, { ...trace, exits: 0 }, { ...trace, events: [] }]) assert.equal(s({ trace: t }), 'no-trace');
 });
+
+test('says where a package comes from before it mentions a missing hash', () => {
+  const why = (entry) => checkLock(JSON.stringify({ lockfileVersion: 3, packages: { '': {}, 'node_modules/a': entry } }), () => true)[0]?.detail;
+  assert.match(why({ resolved: 'git+ssh://git@github.com/a/b.git#abc' }), /npm registry/);
+  assert.match(why({ resolved: 'https://registry.npmjs.org/a/-/a-1.0.0.tgz' }), /integrity/);
+  assert.match(why({ resolved: 'file:a-1.0.0.tgz' }), /integrity/);
+});
