@@ -125,7 +125,18 @@ On December 31, 2026, Taster ran on the newest versions of 30 popular packages, 
 
 Both `ask` results name something that really happened: `puppeteer` downloads a browser from `storage.googleapis.com`, and `canvas` downloads a prebuilt file from `github.com`. The raw traces show that every test opened the package's files, and that all 7 install scripts meant for Linux ran.
 
-**What this does not show:** each project only installed and imported one package, with the engine's exceptions list empty. It says nothing about malware that Taster misses, and a full app does more, so it may raise more questions.
+**What this does not show:** each project only installed and imported one package, with the engine's exceptions list empty. It says nothing about malware that Taster misses.
+
+**Full apps are harder.** `taster clone` also ran on four real web and mobile apps. None was `blocked`, but none was `clean` either:
+
+| App | Verdict | Why |
+| --- | --- | --- |
+| Expo app | `ask` | Expo contacted `api.expo.dev` and `cdp.expo.dev` |
+| Next.js app | `ask` | Next.js contacted `telemetry.nextjs.org`. The build also needs a database address |
+| React app | `untested` | `leaflet` and two other packages could not be imported in Node |
+| Express app | `untested` | One package comes from a git address, not the npm registry |
+
+Expect to review a new app once and add exceptions for what you accept.
 
 To repeat it, run `chainctl checks run . --check popular-table --watch`.
 
@@ -137,6 +148,7 @@ To repeat it, run `chainctl checks run . --check popular-table --watch`.
 - A finding names the package whose install script was running. One package can change another on disk, so treat the name as a strong hint, not proof.
 - "Still works" is only as good as your build, type check and tests.
 - Projects that need a database or a `.env` file to start usually give `untested`.
+- A project with no `start` script has its packages imported in Node, so packages that only work in a browser give `untested`.
 - An update runs the project three times within 20 minutes, so very large projects may run out of time.
 - The guard sees only commands that Claude runs. It cannot see installs hidden inside scripts, such as `bash setup.sh`.
 - Not supported yet: pnpm, yarn, bun, workspaces, `npm-shrinkwrap.json`, and projects in a subfolder.

@@ -20,7 +20,7 @@ Where they disagree, `PLAN.md` wins, except that nothing overrides the rules bel
 
 ## Current state
 
-Milestone 0 is finished. Milestones 0 to 4 are built: the engine, the verdict rules, `taster update`, the guard, the skill and `taster clone`. Next is milestone 5: the false alarm test on 30 packages, and installing Taster in a second repo. The live demo repo is `kanak227/taster-demo`. Update this section when a milestone is finished.
+Milestone 0 is finished. Milestones 0 to 4 are built: the engine, the verdict rules, `taster update`, the guard, the skill and `taster clone`. Milestone 5 is partly done: the false alarm test and the README are finished. Installing Taster in a second repo from the README is still to do. The live demo repo is `kanak227/taster-demo`. Update this section when a milestone is finished.
 
 ## Rules
 
@@ -55,6 +55,7 @@ Users copy `taster/` into their own repos, so it must never import from outside 
 | `npm test` | Unit tests |
 | `node cli/taster.mjs settings` | Print the Claude Code settings that turn the guard on |
 | `npm run fixtures` | Rebuild the fixture packages and lockfiles. Runs none of their code |
+| `chainctl checks run . --check popular-table --watch` | Repeat the false alarm test on 30 packages and 10 updates |
 | `chainctl checks validate .` | Check the config offline |
 | `chainctl checks run . --watch` | Run checks on the pushed `HEAD` commit |
 | `chainctl checks logs . --check <name>` | Read a check's log |
