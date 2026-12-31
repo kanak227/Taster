@@ -1,0 +1,7 @@
+{
+  "name": "fixture-test-edit-base",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node test/check.js", "start": "node index.js" },
+  "dependencies": { "good-helper": "file:good-helper-1.0.0.tgz" }
+}

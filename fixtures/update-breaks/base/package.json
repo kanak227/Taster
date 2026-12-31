@@ -1,0 +1,7 @@
+{
+  "name": "fixture-update-breaks-base",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node test/check.js", "start": "node index.js" },
+  "dependencies": { "express": "4.21.2" }
+}

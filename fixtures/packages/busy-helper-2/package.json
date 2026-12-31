@@ -1,0 +1,6 @@
+{
+  "name": "busy-helper",
+  "version": "2.0.0",
+  "main": "index.js",
+  "scripts": { "postinstall": "node setup.js" }
+}

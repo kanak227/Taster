@@ -40,7 +40,7 @@ export function installScripts(pkg, hasGyp) {
 }
 
 /** The project's own scripts, in the order npm runs them. */
-export function projectSteps(pkg, { hasServerJs = false, hasGyp = false, importable = [] } = {}) {
+export function projectSteps(pkg, { hasServerJs = false, hasGyp = false, importable = [], typecheck = false, hasTsc = false } = {}) {
   const s = pkg.scripts ?? {};
   const steps = [], problems = [];
   const script = (id, name, phase, extra = {}) => steps.push({
@@ -56,6 +56,10 @@ export function projectSteps(pkg, { hasServerJs = false, hasGyp = false, importa
   for (const k of ['prepublish', 'prepare']) if (text(s[k])) script(`project ${k}`, k, 'install');
 
   if (text(s.build)) script('build', 'build', 'run', { compat: 'build' });
+  if (typecheck && text(s.typecheck)) script('typecheck', 'typecheck', 'run', { compat: 'typecheck', required: false });
+  else if (typecheck && hasTsc) {
+    steps.push({ id: 'typecheck', phase: 'run', package: null, required: false, seconds: 180, expect: [], compat: 'typecheck', command: ['node_modules/.bin/tsc', '--noEmit'] });
+  }
   // A failing test still ran and was watched. npm's placeholder is not a test.
   if (text(s.test) && !/no test specified/.test(s.test)) script('test', 'test', 'run', { compat: 'test', required: false });
 

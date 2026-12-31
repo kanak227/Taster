@@ -1,0 +1,7 @@
+{
+  "name": "fixture-update-breaks-new",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node test/check.js", "start": "node index.js" },
+  "dependencies": { "express": "5.1.0" }
+}

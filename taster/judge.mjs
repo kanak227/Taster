@@ -24,10 +24,11 @@ function baitTouched(event, bait) {
  */
 export function judge({
   steps = [], events = [], problems = [], bait = [], registry = [], ownNames = [],
-  awsSdk = false, allow = [], newBehaviour = [], testFilesChanged = [], broken = [], notes = [],
+  awsSdk = false, allow = [], newBehaviour = [], testFilesChanged = [], broken = [], known = [], notes = [],
 }) {
   const findings = [], seen = new Set(), outNotes = [...notes];
   const normal = new Set([...registry, ...ownNames]);
+  const already = new Set(known); // what the current version does, in update mode
 
   const allowed = (pkg, behaviour) => allow.find((a) => a.behaviour === behaviour && a.package === nameOf(pkg));
   const add = (level, rule, event, detail, behaviour) => {
@@ -35,7 +36,8 @@ export function judge({
     const key = [rule, event.package, event.phase, detail].join('\0');
     if (seen.has(key)) return;
     seen.add(key);
-    if (exception) outNotes.push(`Allowed by a person: ${detail} (${exception.reason})`);
+    if (level === 'ask' && behaviour && already.has(behaviour)) outNotes.push(`Not new, the current version does this too: ${detail}`);
+    else if (exception) outNotes.push(`Allowed by a person: ${detail} (${exception.reason})`);
     else findings.push({ level, rule, package: event.package ?? null, phase: event.phase ?? null, detail });
   };
 
@@ -44,7 +46,7 @@ export function judge({
     if (file) {
       const verb = { open: 'opened', rename: 'moved', link: 'linked to' }[e.kind];
       const sdkMayRead = file.aws && awsSdk && e.phase === 'run' && e.kind === 'open';
-      add(sdkMayRead ? 'ask' : 'blocked', sdkMayRead ? 'aws-credentials-read' : 'bait-opened', e, `${verb} ${file.label}`);
+      add(sdkMayRead ? 'ask' : 'blocked', sdkMayRead ? 'aws-credentials-read' : 'bait-opened', e, `${verb} ${file.label}`, sdkMayRead ? 'aws-credentials' : undefined);
     }
     if (e.kind === 'dns' && !normal.has(e.target) && !LOCAL_NAMES.has(e.target)) {
       add('ask', 'unknown-host', e, `looked up ${e.target}`, `host:${e.target}`);
@@ -70,7 +72,7 @@ export function judge({
     if (s.required || s.status !== 'failed') add('untested', 'step-incomplete', s, `${s.id} ${why[s.status] ?? 'ended in an unknown state'}`);
     else outNotes.push(`${s.id} failed. This does not change the verdict.`);
   }
-  if (!problems.length && !steps.some((s) => s.phase === 'run' && s.status === 'ok')) {
+  if (!problems.length && !broken.length && !steps.some((s) => s.phase === 'run' && s.status === 'ok')) {
     add('untested', 'nothing-ran', {}, 'no part of the project ran');
   }
 

@@ -1,0 +1,7 @@
+{
+  "name": "fixture-update-busy-base",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "busy-helper": "file:busy-helper-1.0.0.tgz" }
+}

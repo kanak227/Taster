@@ -1,0 +1,7 @@
+{
+  "name": "fixture-phone-home",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "caller": "file:caller-1.0.0.tgz" }
+}

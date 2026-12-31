@@ -12,7 +12,7 @@ checks:
 
   # Taster itself. Copy this check and the taster folder into your repo.
   taster:
-    timeout: 10m
+    timeout: 20m
     network:
       egress: [registry.npmjs.org]
     outputs:
@@ -49,3 +49,25 @@ checks:
     network:
       egress: [registry.npmjs.org]
     script: node fixtures/check-entry.mjs
+  update-entry-point:
+    timeout: 8m
+    network:
+      egress: [registry.npmjs.org]
+    script: node fixtures/check-update-entry.mjs
+  fixture:
+    timeout: 8m
+    network:
+      egress: [registry.npmjs.org]
+    outputs:
+      result: { path: out-fixture }
+    script: node fixtures/check.mjs
+    foreach:
+      - { name: thief-import, vars: { FIXTURE: thief-import } }
+      - { name: phone-home, vars: { FIXTURE: phone-home } }
+      - { name: crash, vars: { FIXTURE: crash } }
+      - { name: liar, vars: { FIXTURE: liar } }
+      - { name: update-bad, vars: { FIXTURE: update-bad } }
+      - { name: update-busy, vars: { FIXTURE: update-busy } }
+      - { name: update-breaks, vars: { FIXTURE: update-breaks } }
+      - { name: update-fixed, vars: { FIXTURE: update-fixed } }
+      - { name: test-edit, vars: { FIXTURE: test-edit } }
