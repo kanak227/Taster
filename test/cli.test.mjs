@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { branchName, current, parseSpec } from '../cli/update.mjs';
+import { actsOnOpen, parseRepo, unsafeToResolve } from '../cli/clone.mjs';
 import { crossCheck, tasterState, verifyReport } from '../cli/results.mjs';
 
 test('accepts plain package specs only', () => {
@@ -70,4 +71,22 @@ test('approve refuses to run without a person at a terminal', () => {
 });
 test('the skill stays short', () => {
   assert.ok(readFileSync(new URL('../claude/skills/taster/SKILL.md', import.meta.url), 'utf8').split('\n').length <= 100);
+});
+
+test('accepts only public GitHub addresses', () => {
+  for (const good of ['https://github.com/a/b', 'https://github.com/a/b.git', 'a/b', 'https://github.com/a/b/']) assert.equal(parseRepo(good)?.url, 'https://github.com/a/b.git', good);
+  for (const bad of [undefined, '', 'a', 'http://github.com/a/b', 'https://github.com.evil.example/a/b', 'https://evil@github.com/a/b', 'ssh://git@github.com/a/b', 'git@github.com:a/b', 'file:///a/b', '--upload-pack=x/b', 'a/..', 'ext::sh -c x', 'a/b/c', 'a/b;c', 'https://gitlab.com/a/b']) {
+    assert.equal(parseRepo(bad), null, String(bad));
+  }
+});
+test('npm may only resolve plain registry versions on this computer', () => {
+  assert.equal(unsafeToResolve({ dependencies: { a: '^1.0.0', b: '>=1 <2 || 3.x', c: 'latest', d: 'npm:@x/y@^2', e: '*', f: '' }, overrides: { a: { b: '1.0.0' }, c: '$c' } }), null);
+  for (const spec of ['git+https://github.com/a/b', 'a/b', 'github:a/b', 'https://x.example/a.tgz', 'file:../a', 'link:../a', 'workspace:*', 'git@github.com:a/b.git', 'npm:a@github:b/c', 5]) {
+    for (const field of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies', 'overrides']) assert.ok(unsafeToResolve({ [field]: { a: spec } }), `${field} ${spec}`);
+  }
+  for (const bad of [null, [], 'x', { workspaces: ['a'] }]) assert.ok(unsafeToResolve(bad));
+});
+test('points out files that act when a folder is opened', () => {
+  const paths = ['CLAUDE.md', 'docs/AGENTS.md', '.claude/settings.json', '.vscode/tasks.json', '.mcp.json', '.envrc'];
+  assert.deepEqual(actsOnOpen([...paths, 'src/index.js', 'README.md', 'claude.js']), paths);
 });

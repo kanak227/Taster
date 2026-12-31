@@ -1,6 +1,6 @@
 // Packs the fake packages and rebuilds the lockfiles. Runs none of their code.
 import { exec } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -22,7 +22,11 @@ async function build(dir) {
     await npm(`pack --ignore-scripts --silent "${sources.get(file)}"`, dir);
     if (!existsSync(join(dir, file))) throw new Error(`${file} was not created`);
   }
+  // npm writes to this file instead of package-lock.json when it exists, so rebuild it afterwards.
+  const shrinkwrap = join(dir, 'npm-shrinkwrap.json'), had = existsSync(shrinkwrap);
+  rmSync(shrinkwrap, { force: true });
   await npm('install --package-lock-only --ignore-scripts --no-audit --no-fund', dir);
+  if (had) copyFileSync(join(dir, 'package-lock.json'), shrinkwrap);
   console.log(`built ${dir.slice(root.length + 1)}`);
 }
 

@@ -1,0 +1,7 @@
+{
+  "name": "fixture-aws-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "@aws-sdk/credential-provider-ini": "3.974.5" }
+}

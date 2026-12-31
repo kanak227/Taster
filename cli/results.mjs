@@ -61,22 +61,38 @@ export function crossCheck(report, records) {
   };
 }
 
-/** Wait for the Taster check on a pull request, then return its confirmed report. */
-export async function waitForReport({ prUrl, commit, lockHash, onWait = () => {}, minutes = 30 }) {
+/** Wait until the Taster check for a commit has finished. ref is a pull request address or a run ID. */
+async function waitForCheck({ ref, commit, onWait, minutes }) {
   const end = Date.now() + minutes * 60_000;
   for (;;) {
-    const status = json((await chainctl(['status', prUrl, '-o', 'json'])).stdout);
-    const now = tasterState(status, commit);
-    if (now.state === 'missing') throw new Error('this pull request has no check named "taster". Add it to your Checks config first');
-    if (now.state === 'done') break;
-    if (Date.now() > end) return untested({ schema: 1, notes: [], findings: [] }, 'the check did not finish in time');
+    const now = tasterState(json((await chainctl(['status', ref, '-o', 'json'])).stdout), commit);
+    if (now.state === 'missing' || now.state === 'done') return now;
+    if (Date.now() > end) return { state: 'late' };
     onWait(now.state);
+    await sleep(5000);
+  }
+}
+
+/** Run the Taster check on a pushed commit, without a pull request. */
+export async function testCommit({ dir, commit, base, onWait = () => {}, minutes = 30 }) {
+  let started;
+  // Chainguard plans only two runs at a time, so wait for a turn.
+  for (let i = 0; i < 20; i++) {
+    started = await chainctl(['run', dir, '--check', 'taster', '--base', base, '-o', 'json'], 120_000);
+    if (started.ok || !/ResourceExhausted/.test(started.stderr)) break;
     await sleep(10_000);
   }
+  const id = /\/runs\/([0-9a-f-]{36})/.exec(started.stdout + started.stderr)?.[1];
+  if (!started.ok || !id) throw new Error(`Chainguard could not start the check${started.stderr ? `: ${started.stderr.trim().split('\n').pop()}` : ''}`);
+  return { id, ...await waitForCheck({ ref: id, commit, onWait, minutes }) };
+}
+
+/** Download the report for a finished check, and confirm it. */
+export async function readReport({ ref, lockHash }) {
   const dir = mkdtempSync(join(tmpdir(), 'taster-'));
   try {
     // chainctl needs a folder that does not exist yet.
-    const got = await chainctl(['outputs', prUrl, '--check', 'taster', '--download', 'report', '--dir', join(dir, 'report')]);
+    const got = await chainctl(['outputs', ref, '--check', 'taster', '--download', 'report', '--dir', join(dir, 'report')]);
     let report = null;
     if (got.ok) { try { report = json(readFileSync(join(dir, 'report', 'report.json'), 'utf8')); } catch { /* handled below */ } }
     report = verifyReport(report, lockHash);
@@ -85,8 +101,16 @@ export async function waitForReport({ prUrl, commit, lockHash, onWait = () => {}
     let records = null;
     for (let i = 0; i < 5 && !records?.length; i++) {
       if (i) await sleep(3000);
-      records = json((await chainctl(['egress', prUrl, '--check', 'taster', '-o', 'json'])).stdout);
+      records = json((await chainctl(['egress', ref, '--check', 'taster', '-o', 'json'])).stdout);
     }
     return crossCheck(report, records);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+/** Wait for the Taster check on a pull request, then return its confirmed report. */
+export async function waitForReport({ prUrl, commit, lockHash, onWait = () => {}, minutes = 30 }) {
+  const { state } = await waitForCheck({ ref: prUrl, commit, onWait, minutes });
+  if (state === 'missing') throw new Error('this pull request has no check named "taster". Add it to your Checks config first');
+  if (state === 'late') return untested({ schema: 1, notes: [], findings: [] }, 'the check did not finish in time');
+  return readReport({ ref: prUrl, lockHash });
 }
