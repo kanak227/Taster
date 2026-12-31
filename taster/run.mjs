@@ -101,7 +101,7 @@ export async function testUpdate({ base, next, deadline = Date.now() + 15 * 60_0
     registry: [...new Set([...old, now].flatMap((r) => r.input.registry))],
     known: behaviour.known,
     // Without a full comparison every ordinary program would look new.
-    newBehaviour: problems.length ? [] : behaviour.fresh,
+    newBehaviour: problems.length ? [] : behaviour.fresh.filter((b) => !now.input.bait.some((f) => b.behaviour === `file:${f.label}`)),
     testFilesChanged: testChanges(vm.changedFiles(base, next), readJson(join(base, 'package.json')), readJson(join(next, 'package.json'))),
     notes: [...now.input.notes, ...steps.notes], allow: allowList(),
   });
