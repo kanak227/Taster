@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { saveReceipt } from './receipts.mjs';
 import { waitForReport } from './results.mjs';
 
 /** Only plain "name@version" is accepted, so nothing here can become a shell command. */
@@ -49,7 +50,13 @@ async function report(t, cwd, prUrl, log) {
   mkdirSync(dir, { recursive: true });
   const file = join(dir, `${prUrl.replace(/^https:\/\/github\.com\//, '').replace(/[^\w.-]+/g, '-')}-${commit.slice(0, 12)}.json`);
   writeFileSync(file, `${JSON.stringify({ ...result, reportUrl: prUrl }, null, 2)}\n`);
-  return { report: result, file, prUrl };
+  let receipt = false;
+  // The receipt describes the files on disk, so they must be the ones that were tested.
+  if (result.verdict === 'clean' && t.git('status', '--porcelain', '--', 'package.json', 'package-lock.json').out === '') {
+    saveReceipt(cwd, { verdict: 'clean', approvedBy: 'taster', reportUrl: prUrl });
+    receipt = true;
+  }
+  return { report: result, file, prUrl, receipt };
 }
 
 export async function update({ spec, cwd = process.cwd(), dryRun = false, log = console.error }) {

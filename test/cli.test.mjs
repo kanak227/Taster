@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { branchName, current, parseSpec } from '../cli/update.mjs';
 import { crossCheck, tasterState, verifyReport } from '../cli/results.mjs';
 
@@ -52,4 +55,19 @@ test('waits for the right commit and the right check', () => {
   assert.equal(tasterState(null, 'c').state, 'waiting');
   assert.equal(tasterState(s({ checks: [{ check: 'taster', phase: 'RUNNING' }] }), 'c').state, 'running');
   assert.equal(tasterState(s({ checks: [] }), 'c').state, 'missing');
+});
+
+test('the printed settings turn the guard on and fail closed', async () => {
+  const { settings } = await import('../cli/taster.mjs');
+  const [entry] = settings('/x/guard.mjs').hooks.PreToolUse;
+  for (const tool of ['Bash', 'PowerShell', 'Monitor', 'Write', 'Edit', 'Read']) assert.ok(entry.matcher.split('|').includes(tool));
+  assert.deepEqual([entry.hooks[0].command, entry.hooks[0].args, entry.hooks[0].onFailure], ['node', ['/x/guard.mjs'], 'block']);
+});
+test('approve refuses to run without a person at a terminal', () => {
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL('../cli/taster.mjs', import.meta.url)), 'approve'], { input: 'taster\n', encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /only a person/);
+});
+test('the skill stays short', () => {
+  assert.ok(readFileSync(new URL('../claude/skills/taster/SKILL.md', import.meta.url), 'utf8').split('\n').length <= 100);
 });
