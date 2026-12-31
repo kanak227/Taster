@@ -1,0 +1,11 @@
+{
+  "name": "fixture-clean",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"require('node:fs').writeFileSync('built.txt', 'yes')\"",
+    "test": "node check.js",
+    "start": "node index.js"
+  },
+  "dependencies": { "good-helper": "file:good-helper-1.0.0.tgz" }
+}

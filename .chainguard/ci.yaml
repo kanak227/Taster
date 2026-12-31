@@ -1,6 +1,6 @@
 version: 1
 environment:
-  packages: [nodejs-22, npm, strace]
+  packages: [nodejs-22, npm, strace, git]
 checks:
   bait-test:
     script: |
@@ -9,3 +9,38 @@ checks:
       strace -f -e trace=openat,connect -o /tmp/log.txt \
         node -e "require('fs').readFileSync('/root/.aws/credentials')"
       grep "credentials" /tmp/log.txt
+
+  # Taster itself. Copy this check and the taster folder into your repo.
+  taster:
+    timeout: 10m
+    network:
+      egress: [registry.npmjs.org]
+    outputs:
+      report: { path: out-taster }
+    script: |
+      mkdir -p /tmp/engine
+      if git cat-file -e "$CHAINGUARD_BASE_REVISION:taster/run.mjs"; then
+        git archive "$CHAINGUARD_BASE_REVISION" taster | tar -x -C /tmp/engine
+      else
+        cp -r taster /tmp/engine/
+      fi
+      node /tmp/engine/taster/run.mjs
+
+  # Tests for Taster. Do not copy these.
+  unit:
+    timeout: 5m
+    script: npm test
+  fixture-clean:
+    timeout: 5m
+    network:
+      egress: [registry.npmjs.org]
+    outputs:
+      result: { path: out-clean }
+    script: node fixtures/check.mjs clean
+  fixture-thief-install:
+    timeout: 5m
+    network:
+      egress: [registry.npmjs.org]
+    outputs:
+      result: { path: out-thief-install }
+    script: node fixtures/check.mjs thief-install

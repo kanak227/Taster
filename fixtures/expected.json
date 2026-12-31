@@ -1,0 +1,4 @@
+{
+  "clean": { "verdict": "clean" },
+  "thief-install": { "verdict": "blocked", "rule": "bait-opened", "package": "fake-helper@1.0.2", "phase": "install" }
+}
