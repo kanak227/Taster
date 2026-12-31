@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { branchName, current, parseSpec } from '../cli/update.mjs';
+import { branchName, current, parseSpec, updateTitle } from '../cli/update.mjs';
 import { actsOnOpen, parseRepo, pushProblem, unsafeToResolve } from '../cli/clone.mjs';
 import { crossCheck, tasterState, verifyReport } from '../cli/results.mjs';
 
@@ -94,4 +94,10 @@ test('a failed push is only blamed on a secret when GitHub says so', () => {
   assert.match(pushProblem('remote: error: GH013: Repository rule violations found\nremote: - Push cannot contain secrets'), /real secret/);
   assert.match(pushProblem('remote: error: GH001: Large files detected.'), /too large/);
   assert.doesNotMatch(pushProblem('error: RPC failed; HTTP 401 curl 22\nfatal: the remote end hung up unexpectedly'), /secret|large/);
+});
+test('the pull request title names real versions, and never odd lockfile text', () => {
+  const latest = { name: 'ejs', version: 'latest' };
+  assert.equal(updateTitle(latest, '3.1.10', '7.0.2'), 'Update ejs from 3.1.10 to 7.0.2');
+  assert.equal(updateTitle(latest, null, '7.0.2'), 'Update ejs to 7.0.2');
+  assert.equal(updateTitle(latest, '1.0.0\nx', '2.0.0; rm -rf'), 'Update ejs to latest');
 });
