@@ -1,6 +1,6 @@
 version: 1
 environment:
-  packages: [nodejs-22, npm, strace, build-base, python-3.13]
+  packages: [nodejs-22, npm, strace]
 checks:
   bait-test:
     script: |
@@ -9,26 +9,3 @@ checks:
       strace -f -e trace=openat,connect -o /tmp/log.txt \
         node -e "require('fs').readFileSync('/root/.aws/credentials')"
       grep "credentials" /tmp/log.txt
-
-  # Milestone 0 probes. Temporary: remove once the answers are in PLAN.md.
-  probe-trace:
-    timeout: 5m
-    network: { egress: [registry.npmjs.org] }
-    script: sh probes/m0/trace.sh
-  probe-npm:
-    timeout: 5m
-    network: { egress: [registry.npmjs.org] }
-    script: sh probes/m0/npm.sh
-  probe-net:
-    timeout: 5m
-    network: { egress: [registry.npmjs.org] }
-    script: sh probes/m0/net.sh
-  probe-report:
-    timeout: 5m
-    script: sh probes/m0/report.sh
-    outputs:
-      report: { path: out-report }
-  probe-native:
-    timeout: 6m
-    network: { egress: [registry.npmjs.org] }
-    script: sh probes/m0/native.sh
