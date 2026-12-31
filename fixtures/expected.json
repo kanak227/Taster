@@ -1,4 +1,13 @@
 {
   "clean": { "verdict": "clean" },
-  "thief-install": { "verdict": "blocked", "rule": "bait-opened", "package": "fake-helper@1.0.2", "phase": "install" }
+  "thief-install": { "verdict": "blocked", "rule": "bait-opened", "package": "fake-helper@1.0.2", "phase": "install" },
+  "thief-import": { "verdict": "blocked", "rule": "bait-opened", "package": "import-thief", "phase": "run" },
+  "phone-home": { "verdict": "ask", "rule": "unknown-host" },
+  "crash": { "verdict": "untested", "rule": "step-incomplete" },
+  "liar": { "verdict": "untested", "rule": "step-incomplete" },
+  "update-bad": { "verdict": "blocked", "rule": "bait-opened", "package": "update-helper@2.0.0", "phase": "install" },
+  "update-busy": { "verdict": "ask", "rule": "new-behaviour", "package": "busy-helper@2.0.0" },
+  "update-breaks": { "verdict": "breaks", "rule": "compatibility" },
+  "update-fixed": { "verdict": "clean", "base": "update-breaks/base" },
+  "test-edit": { "verdict": "ask", "rule": "tests-changed" }
 }

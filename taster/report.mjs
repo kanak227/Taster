@@ -31,7 +31,7 @@ export function extract(text, max = 2000) {
 
 const code = (value) => `\`${clean(value).replace(/`/g, "'")}\``;
 
-export function buildReport({ mode, lockHash = null, result, compatibility = {}, untrustedOutput = [] }) {
+export function buildReport({ mode, lockHash = null, result, compatibility = {}, untrustedOutput = [], hosts = [] }) {
   return {
     schema: 1,
     mode,
@@ -41,6 +41,7 @@ export function buildReport({ mode, lockHash = null, result, compatibility = {},
       level: f.level, rule: f.rule, package: f.package === null ? null : clean(f.package), phase: f.phase, detail: clean(f.detail),
     })),
     compatibility: { build: 'none', typecheck: 'none', test: 'none', ...compatibility },
+    hosts: [...new Set(hosts.map((h) => clean(h)))].slice(0, 200),
     notes: [...result.notes.slice(0, 50).map((n) => clean(n)),
       ...(result.findings.length > 100 ? [`${result.findings.length - 100} more findings are not shown`] : [])],
     untrustedOutput: untrustedOutput.slice(0, 10).map((o) => ({ step: clean(o.step), text: extract(o.text) })),

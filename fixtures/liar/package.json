@@ -1,0 +1,7 @@
+{
+  "name": "fixture-liar",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "liar": "file:liar-1.0.0.tgz" }
+}

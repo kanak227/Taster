@@ -1,0 +1,7 @@
+{
+  "name": "fixture-thief-import",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {  },
+  "dependencies": { "import-thief": "file:import-thief-1.0.0.tgz" }
+}

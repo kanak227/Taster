@@ -1,0 +1,7 @@
+{
+  "name": "fixture-update-bad-new",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "update-helper": "file:update-helper-2.0.0.tgz" }
+}

@@ -3,7 +3,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import {
   chmodSync, closeSync, constants, cpSync, createReadStream, existsSync, fstatSync, lstatSync, mkdirSync, openSync,
-  readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync,
+  readdirSync, readFileSync, readlinkSync, readSync, rmSync, statSync, writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -41,21 +41,37 @@ function cleanEnv() {
   return env;
 }
 
-export function setup(targetDir) {
+/** Remove everything an earlier run left behind, so runs cannot affect each other. */
+function reset(uid, gid) {
+  killUser(uid);
+  rmSync(HOME, { recursive: true, force: true });
+  mkdirSync(HOME, { mode: 0o700 });
+  must('chown', [`${uid}:${gid}`, HOME]);
+  for (const dir of ['/tmp', '/var/tmp', '/dev/shm']) {
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir)) {
+      const at = join(dir, name);
+      if (lstatSync(at).uid === uid) rmSync(at, { recursive: true, force: true });
+    }
+  }
+}
+
+export function setup(targetDir, label = 'run') {
   if (process.getuid?.() !== 0) throw new Error('Taster must run as root inside the VM');
   if (spawnSync('id', [USER]).status !== 0) must('adduser', ['-D', USER]);
   const uid = Number(must('id', ['-u', USER])), gid = Number(must('id', ['-g', USER]));
-  rmSync(LOGS, { recursive: true, force: true });
-  mkdirSync(LOGS, { recursive: true, mode: 0o700 });
-  chmodSync(HOME, 0o700);
+  const logs = join(LOGS, label);
+  rmSync(logs, { recursive: true, force: true });
+  mkdirSync(logs, { recursive: true, mode: 0o700 });
+  chmodSync(LOGS, 0o700);
+  reset(uid, gid);
 
   const dir = join(HOME, 'project');
-  rmSync(dir, { recursive: true, force: true });
   cpSync(targetDir, dir, { recursive: true, verbatimSymlinks: true });
   rmSync(join(dir, '.npmrc'), { recursive: true, force: true });
   rmSync(join(dir, 'node_modules'), { recursive: true, force: true });
   must('chown', ['-hR', `${uid}:${gid}`, dir]);
-  return { uid, gid, dir, count: 0 };
+  return { uid, gid, dir, logs, count: 0 };
 }
 
 /** Create fresh fake credentials. Random, so secret scanners find nothing in the repo. */
@@ -75,8 +91,9 @@ export function plantBait({ uid, gid }) {
 }
 
 /** Download only. Nothing from the target runs here. */
-export function download({ uid, gid, dir }, seconds) {
-  const log = openSync(join(LOGS, 'download.out'), 'w', 0o600);
+export function download({ uid, gid, dir, logs }, seconds) {
+  const outFile = join(logs, 'download.out');
+  const log = openSync(outFile, 'w', 0o600);
   const r = spawnSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], {
     cwd: dir, uid, gid, env: cleanEnv(), stdio: ['ignore', log, log], timeout: seconds * 1000, killSignal: 'SIGKILL',
   });
@@ -84,7 +101,7 @@ export function download({ uid, gid, dir }, seconds) {
   killUser(uid);
   // npm trusts this file about which packages have scripts, and the target influences it.
   rmSync(join(dir, 'node_modules', '.package-lock.json'), { force: true });
-  return r.status === 0;
+  return { ok: r.status === 0, output: r.status === 0 ? null : tail(outFile) };
 }
 
 /** Find every installed package that has install scripts, by reading the files on disk. */
@@ -125,6 +142,30 @@ export function importable(dir, pkg) {
     const at = join(dir, 'node_modules', name);
     const dep = parse(readPlain(join(at, 'package.json')));
     return dep && (dep.main || dep.exports || dep.module || isPlainFile(join(at, 'index.js')));
+  });
+}
+
+export const hasTsc = (dir) => isPlainFile(join(dir, 'tsconfig.json')) && existsSync(join(dir, 'node_modules', '.bin', 'tsc'));
+
+/** Paths that differ between two project folders. */
+export function changedFiles(a, b) {
+  const list = (root) => {
+    const found = new Map();
+    const walk = (rel) => {
+      for (const e of readdirSync(join(root, rel), { withFileTypes: true })) {
+        if (e.name === '.git' || e.name === 'node_modules') continue;
+        const path = rel ? `${rel}/${e.name}` : e.name;
+        if (e.isDirectory()) walk(path);
+        else found.set(path, e.isSymbolicLink() ? Buffer.from(`link:${readlinkSync(join(root, path))}`) : readPlain(join(root, path)));
+      }
+    };
+    walk('');
+    return found;
+  };
+  const old = list(a), now = list(b);
+  return [...new Set([...old.keys(), ...now.keys()])].filter((p) => {
+    const x = old.get(p), y = now.get(p);
+    return !x || !y || !x.equals(y); // a file that could not be read counts as changed
   });
 }
 
@@ -173,7 +214,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Run one command as the limited user under strace, and return what happened. */
 export async function runStep(box, step, seconds) {
   const n = String(++box.count).padStart(3, '0');
-  const traceFile = join(LOGS, `${n}.trace`), outFile = join(LOGS, `${n}.out`);
+  const traceFile = join(box.logs, `${n}.trace`), outFile = join(box.logs, `${n}.out`);
   const out = openSync(outFile, 'w', 0o600);
   const child = spawn('strace', straceArgs(USER, traceFile, step.command), { cwd: box.dir, env: cleanEnv(), stdio: ['ignore', out, out] });
   closeSync(out);
@@ -201,8 +242,7 @@ export async function runStep(box, step, seconds) {
   const trace = await readTrace(traceFile);
   const status = stepStatus({ longRunning: step.longRunning, expect: step.expect, code, stopped, trace });
   return {
-    step: { id: step.id, phase: step.phase, package: step.package, required: step.required, status },
-    compat: step.compat,
+    step: { id: step.id, phase: step.phase, package: step.package, required: step.required, status, compat: step.compat },
     leftRunning,
     events: (trace?.events ?? []).map((e) => ({ ...e, phase: step.phase, package: step.package })),
     output: status === 'ok' ? null : tail(outFile),

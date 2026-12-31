@@ -20,7 +20,7 @@ Where they disagree, `PLAN.md` wins, except that nothing overrides the rules bel
 
 ## Current state
 
-Milestone 0 is finished. Milestone 1 (engine and verdict, clone mode only) is built and waiting for approval. A changed `package-lock.json` gives `untested` until milestone 2 adds update testing. Update this section when a milestone is finished.
+Milestone 0 is finished. Milestones 0 to 2 are built: the engine, the verdict rules, update testing and `taster update`. Next is milestone 3, the guard and skill. Update this section when a milestone is finished.
 
 ## Rules
 
@@ -41,7 +41,7 @@ If a task seems to need breaking one of these, stop and ask.
 | Path | Contents | Runs on |
 | --- | --- | --- |
 | `taster/` | Engine, parser, judge, comparison, report | VM |
-| `cli/` | `taster` commands, results, receipts | Laptop |
+| `cli/` | `taster` commands and results. Receipts come in milestone 3 | Laptop |
 | `claude/` | Guard hook and skill | Laptop |
 | `fixtures/` | Harmless test projects | VM only |
 | `test/` | Unit tests and saved traces | Anywhere |
@@ -68,7 +68,7 @@ Users copy `taster/` into their own repos, so it must never import from outside 
 - Start programs with an argument list, never a shell string built from target data.
 - Clean every target value before output: remove control characters and line breaks, and limit it to 200 characters. Error extracts go in `untrustedOutput`, limited to 2,000 characters.
 - Never print raw target output in a check. A line starting with `::` becomes a fake annotation.
-- Keep all `chainctl` calls in one file.
+- Keep all `chainctl` calls in `cli/results.mjs`.
 - Changing the report or receipt format affects every feature. Raise `schema` and update all readers together.
 
 ## Verdicts
@@ -87,6 +87,7 @@ Show `clean` as "nothing suspicious found", never as "safe".
 
 ## Testing
 
+- A fixture is a folder in `fixtures/` with an entry in `fixtures/expected.json`. Update fixtures have `base/` and `new/`. Add each one to the `fixture` check in `.chainguard/ci.yaml`.
 - Every rule needs a case that must trigger it and one that must not.
 - Saved traces come from real VM runs, not written by hand.
 - Run unit tests before every commit. Engine changes also need the fixture checks in the VM.
@@ -95,6 +96,7 @@ Show `clean` as "nothing suspicious found", never as "safe".
 
 ## Git
 
-- Use one branch per milestone, and never commit straight to `main`.
+- Use one branch per milestone, and never commit straight to `main`. Merge a milestone's PR, with green checks, before starting the next.
+- A pull request cannot remove a check that is already on `main`: its run fails.
 - Commit, push or open a PR only when the developer asks.
 - Never commit secrets, receipts, quarantine contents or real trace data that contains personal paths.

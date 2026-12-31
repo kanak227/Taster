@@ -11,5 +11,8 @@
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
     "fixtures": "node fixtures/build.mjs"
+  },
+  "bin": {
+    "taster": "cli/taster.mjs"
   }
 }
