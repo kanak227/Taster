@@ -242,7 +242,7 @@ export async function runStep(box, step, seconds) {
   const trace = await readTrace(traceFile);
   const status = stepStatus({ longRunning: step.longRunning, expect: step.expect, code, stopped, trace });
   return {
-    step: { id: step.id, phase: step.phase, package: step.package, required: step.required, status, compat: step.compat },
+    step: { id: step.id, phase: step.phase, package: step.package, required: step.required, importOnly: step.importOnly, status, compat: step.compat },
     leftRunning,
     events: (trace?.events ?? []).map((e) => ({ ...e, phase: step.phase, package: step.package })),
     output: status === 'ok' ? null : tail(outFile),

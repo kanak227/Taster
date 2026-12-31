@@ -66,9 +66,15 @@ export function judge({
     failed: 'failed', timeout: 'ran out of time', 'not-run': 'did not run',
     'no-trace': 'could not be watched', 'script-not-seen': 'finished, but its script was never seen running',
   };
+  const built = steps.some((s) => s.compat === 'build' && s.status === 'ok');
   for (const s of steps) {
     // Unknown statuses are treated as a problem, never as a pass.
     if (s.status === 'ok') continue;
+    // Packages made for a browser cannot be imported in Node. The build that uses them ran and was watched.
+    if (s.importOnly && s.status === 'failed' && built) {
+      outNotes.push(`${s.id} failed in Node, so that package was only tested through the project's build`);
+      continue;
+    }
     if (s.required || s.status !== 'failed') add('untested', 'step-incomplete', s, `${s.id} ${why[s.status] ?? 'ended in an unknown state'}`);
     else outNotes.push(`${s.id} failed. This does not change the verdict.`);
   }

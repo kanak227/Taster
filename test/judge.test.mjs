@@ -96,3 +96,22 @@ test('order: blocked, ask, untested, breaks. All findings are kept', () => {
   assert.equal(verdict({ ...all, events: [all.events[1]] }), 'ask');
   assert.equal(verdict({ ...all, events: [] }), 'untested');
 });
+
+test('a failed import is only a note when the build passed', () => {
+  const step = (id, status, extra = {}) => ({ id, status, phase: 'run', package: null, required: true, ...extra });
+  const build = (status) => step('build', status, { compat: 'build' });
+  const load = (status) => step('import a', status, { importOnly: true, package: 'a' });
+  const verdict = (steps, events = []) => judge({ steps, events, registry: [], bait: [] });
+
+  const noted = verdict([build('ok'), load('failed')]);
+  assert.equal(noted.verdict, 'clean');
+  assert.match(noted.notes.join(), /import a failed in Node/);
+
+  assert.equal(verdict([load('failed')]).verdict, 'untested', 'no build');
+  assert.equal(verdict([build('failed'), load('failed')]).verdict, 'untested', 'build failed');
+  assert.equal(verdict([step('test', 'ok', { compat: 'test' }), load('failed')]).verdict, 'untested', 'only tests passed');
+  for (const s of ['timeout', 'not-run', 'no-trace', 'script-not-seen', 'surprise']) assert.equal(verdict([build('ok'), load(s)]).verdict, 'untested', s);
+  assert.equal(verdict([build('ok'), step('start', 'failed')]).verdict, 'untested', 'start is not an import');
+  const host = { kind: 'dns', target: 'evil.example', package: 'a', phase: 'run' };
+  assert.equal(verdict([build('ok'), load('failed')], [host]).verdict, 'ask', 'what it did before failing still counts');
+});

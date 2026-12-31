@@ -148,7 +148,7 @@ To repeat it, run `chainctl checks run . --check popular-table --watch`.
 - A finding names the package whose install script was running. One package can change another on disk, so treat the name as a strong hint, not proof.
 - "Still works" is only as good as your build, type check and tests.
 - Projects that need a database or a `.env` file to start usually give `untested`.
-- A project with no `start` script has its packages imported in Node, so packages that only work in a browser give `untested`.
+- A project with no `start` script has its packages imported in Node. One that works only in a browser gives `untested`, or a note if the project's build passes. Its browser code is never run.
 - An update runs the project three times within 20 minutes, so very large projects may run out of time.
 - The guard sees only commands that Claude runs. It cannot see installs hidden inside scripts, such as `bash setup.sh`.
 - Not supported yet: pnpm, yarn, bun, workspaces, `npm-shrinkwrap.json`, and projects in a subfolder.

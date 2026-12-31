@@ -1,0 +1,11 @@
+{
+  "name": "fixture-browser-build",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "browser-helper": "file:browser-helper-1.0.0.tgz"
+  }
+}
