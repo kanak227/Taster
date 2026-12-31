@@ -66,6 +66,8 @@ checks:
       - { name: thief-project, vars: { FIXTURE: thief-project } }
       - { name: aws-app, vars: { FIXTURE: aws-app } }
       - { name: shrinkwrap, vars: { FIXTURE: shrinkwrap } }
+      - { name: browser-build, vars: { FIXTURE: browser-build } }
+      - { name: browser-no-build, vars: { FIXTURE: browser-no-build } }
       - { name: phone-home, vars: { FIXTURE: phone-home } }
       - { name: crash, vars: { FIXTURE: crash } }
       - { name: liar, vars: { FIXTURE: liar } }

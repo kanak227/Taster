@@ -67,7 +67,7 @@ export function projectSteps(pkg, { hasServerJs = false, hasGyp = false, importa
     steps.push({ id: 'start', phase: 'run', package: null, required: true, seconds: 30, longRunning: true, command: ['npm', 'start'], expect: [text(s.start)].filter(Boolean) });
   } else {
     for (const name of importable) {
-      steps.push({ id: `import ${name}`, phase: 'run', package: name, required: true, seconds: 20, longRunning: true, expect: [],
+      steps.push({ id: `import ${name}`, importOnly: true, phase: 'run', package: name, required: true, seconds: 20, longRunning: true, expect: [],
         command: ['node', '--input-type=module', '-e', 'await import(process.argv[1])', '--', name] });
     }
   }

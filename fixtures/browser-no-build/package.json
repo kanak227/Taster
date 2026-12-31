@@ -1,0 +1,8 @@
+{
+  "name": "fixture-browser-no-build",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "browser-helper": "file:browser-helper-1.0.0.tgz"
+  }
+}

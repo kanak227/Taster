@@ -6,6 +6,8 @@
   "aws-app": { "verdict": "ask", "rule": "aws-credentials-read" },
   "shrinkwrap": { "verdict": "untested", "rule": "lockfile" },
   "phone-home": { "verdict": "ask", "rule": "unknown-host" },
+  "browser-build": { "verdict": "clean" },
+  "browser-no-build": { "verdict": "untested", "rule": "step-incomplete" },
   "crash": { "verdict": "untested", "rule": "step-incomplete" },
   "liar": { "verdict": "untested", "rule": "step-incomplete" },
   "update-bad": { "verdict": "blocked", "rule": "bait-opened", "package": "update-helper@2.0.0", "phase": "install" },
