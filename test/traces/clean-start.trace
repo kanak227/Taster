@@ -1,0 +1,403 @@
+353   execve("/usr/bin/npm", ["npm", "start"], 0xffffecc806f0 /* 8 vars */) = 0
+353   openat(AT_FDCWD</home/dev/project>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libcrypt.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libcrypt.so.1.1.0>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libm.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libm.so.6>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libc.so.6>
+353   execve("/usr/local/bin/node", ["node", "/usr/bin/npm", "start"], 0xffffc81c19c0 /* 8 vars */) = -1 ENOENT (No such file or directory)
+353   execve("/usr/bin/node", ["node", "/usr/bin/npm", "start"], 0xffffc81c19c0 /* 8 vars */) = 0
+353   openat(AT_FDCWD</home/dev/project>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libz.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libz.so.1.4>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libuv.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libuv.so.1.0.0>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libbrotlidec.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libbrotlidec.so.1.2.1>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libbrotlienc.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libbrotlienc.so.1.2.1>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libcares.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libcares.so.2.19.8>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libnghttp2.so.14", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libnghttp2.so.14.31.0>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libcrypto.so.3", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libcrypto.so.3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libssl.so.3", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libssl.so.3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libicui18n.so.78", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libicui18n.so.78.3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libicuuc.so.78", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libicuuc.so.78.3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libstdc++.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libstdc++.so.6.0.36>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libm.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libm.so.6>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libgcc_s.so.1>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libc.so.6>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libbrotlicommon.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libbrotlicommon.so.1.2.1>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libicudata.so.78", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libicudata.so.78.3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/share/icu/78.3/icudt78l.dat", O_RDONLY) = 3</usr/share/icu/78.3/icudt78l.dat>
+353   openat(AT_FDCWD</home/dev/project>, "/etc/ssl/openssl.cnf", O_RDONLY) = 3</etc/ssl/openssl.cnf>
+353   openat(AT_FDCWD</home/dev/project>, "/etc/ssl/ca.cnf", O_RDONLY) = 4</etc/ssl/ca.cnf>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/ossl-modules-3/legacy.so", O_RDONLY|O_CLOEXEC) = 3</usr/lib/ossl-modules-3/legacy.so>
+353   openat(AT_FDCWD</home/dev/project>, "/proc/version_signature", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   io_uring_setup(256, {flags=IORING_SETUP_NO_SQARRAY, sq_thread_cpu=0, sq_thread_idle=0}) = -1 ENOSYS (Function not implemented)
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff89f9f468, parent_tid=0xffff89f9f110, exit_signal=0, stack=0xffff89790000, stack_size=0x80e920, tls=0xffff89f9f760} => {parent_tid=[354]}, 88) = 354
+354   io_uring_setup(256, {flags=IORING_SETUP_NO_SQARRAY, sq_thread_cpu=0, sq_thread_idle=0}) = -1 ENOSYS (Function not implemented)
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff8978f468, parent_tid=0xffff8978f110, exit_signal=0, stack=0xffff88f80000, stack_size=0x80e920, tls=0xffff8978f760} => {parent_tid=[355]}, 88) = 355
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff88f7f468, parent_tid=0xffff88f7f110, exit_signal=0, stack=0xffff88770000, stack_size=0x80e920, tls=0xffff88f7f760} => {parent_tid=[356]}, 88) = 356
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff83fff468, parent_tid=0xffff83fff110, exit_signal=0, stack=0xffff837f0000, stack_size=0x80e920, tls=0xffff83fff760} => {parent_tid=[357]}, 88) = 357
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff837ef468, parent_tid=0xffff837ef110, exit_signal=0, stack=0xffff82fe0000, stack_size=0x80e920, tls=0xffff837ef760} => {parent_tid=[358]}, 88) = 358
+353   io_uring_setup(256, {flags=IORING_SETUP_NO_SQARRAY, sq_thread_cpu=0, sq_thread_idle=0}) = -1 ENOSYS (Function not implemented)
+353   openat(AT_FDCWD</home/dev/project>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 17</proc/353/cgroup>
+353   openat(AT_FDCWD</home/dev/project>, "/sys/fs/cgroup//memory.max", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/sys/fs/cgroup//memory.high", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/proc/meminfo", O_RDONLY|O_CLOEXEC) = 17</proc/meminfo>
+353   openat(AT_FDCWD</home/dev/project>, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 17</proc/353/maps>
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff886ef468, parent_tid=0xffff886ef110, exit_signal=0, stack=0xffff886c0000, stack_size=0x2e920, tls=0xffff886ef760} => {parent_tid=[359]}, 88) = 359
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/bin/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/bin/npm-cli.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/bin/npm-cli.js>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/cli.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/cli.js>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/cli/validate-engines.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/cli/validate-engines.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/e674a16c", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/e674a16c>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/cli/entry.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/cli/entry.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/09dde953", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/09dde953>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/graceful-fs/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/graceful-fs/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/graceful-fs/graceful-fs.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/graceful-fs/graceful-fs.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/2c66374b", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/2c66374b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/graceful-fs/polyfills.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/graceful-fs/polyfills.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4a2f7337", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4a2f7337>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/graceful-fs/legacy-streams.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/graceful-fs/legacy-streams.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/1ac49b5c", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/1ac49b5c>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/graceful-fs/clone.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/graceful-fs/clone.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4c58a332", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4c58a332>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/satisfies.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/satisfies.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/7b81fa86", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/7b81fa86>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/classes/range.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/classes/range.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/2cbb34c0", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/2cbb34c0>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/internal/lrucache.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/internal/lrucache.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/15dac900", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/15dac900>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/internal/parse-options.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/internal/parse-options.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/86f038a4", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/86f038a4>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/classes/comparator.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/classes/comparator.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/828ac9b3", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/828ac9b3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/internal/re.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/internal/re.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/f994d10f", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/f994d10f>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/internal/constants.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/internal/constants.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/828a1323", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/828a1323>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/internal/debug.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/internal/debug.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/0014c7b4", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/0014c7b4>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/cmp.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/cmp.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/45efdcd8", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/45efdcd8>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/eq.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/eq.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/3c39e184", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/3c39e184>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/compare.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/compare.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/1c575097", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/1c575097>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/classes/semver.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/classes/semver.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/875d5b8b", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/875d5b8b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/internal/identifiers.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/internal/identifiers.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/03f36f82", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/03f36f82>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/neq.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/neq.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/71bde3a2", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/71bde3a2>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/gt.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/gt.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/712742d6", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/712742d6>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/gte.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/gte.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d449cc90", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d449cc90>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/lt.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/lt.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/06f773c7", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/06f773c7>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/lte.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/lte.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/be8e3c53", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/be8e3c53>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/internal/trim-comparator-whitespace.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/internal/trim-comparator-whitespace.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/8f9e2e88", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/8f9e2e88>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/cli/exit-handler.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/cli/exit-handler.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/fadf1a38", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/fadf1a38>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/proc-log/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/proc-log/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/proc-log/lib/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/proc-log/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/9e724a52", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/9e724a52>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/error-message.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/error-message.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/844075b3", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/844075b3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/redact/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/redact/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/redact/lib/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/redact/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/b20aa54b", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/b20aa54b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/redact/lib/matchers.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/redact/lib/matchers.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/ad4a0ba9", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/ad4a0ba9>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/redact/lib/utils.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/redact/lib/utils.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/3c3fb401", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/3c3fb401>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/npm.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/npm.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/298138b1", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/298138b1>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d626981b", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d626981b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/walk-up-path/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/walk-up-path/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/walk-up-path/dist/commonjs/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/walk-up-path/dist/commonjs/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/walk-up-path/dist/commonjs/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/walk-up-path/dist/commonjs/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/3280507c", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/3280507c>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/ini/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/ini/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/ini/lib/ini.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/ini/lib/ini.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d2e71ea6", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d2e71ea6>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/nopt/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/nopt/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/nopt/lib/nopt.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/nopt/lib/nopt.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/fc8d3fab", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/fc8d3fab>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/nopt/lib/nopt-lib.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/nopt/lib/nopt-lib.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/963c3aee", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/963c3aee>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/abbrev/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/abbrev/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/abbrev/lib/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/abbrev/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/e90dd27f", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/e90dd27f>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/nopt/lib/type-defs.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/nopt/lib/type-defs.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/23a412ce", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/23a412ce>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/type-defs.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/type-defs.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/7ba1b446", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/7ba1b446>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/umask.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/umask.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/311bad02", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/311bad02>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/valid.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/valid.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/38c4fc01", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/38c4fc01>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/parse.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/semver/functions/parse.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/559b7e2b", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/559b7e2b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/nerf-dart.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/nerf-dart.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/973c40c2", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/973c40c2>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/env-replace.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/env-replace.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d1a24e6b", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d1a24e6b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/parse-field.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/parse-field.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d4a49a25", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d4a49a25>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/set-envs.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/set-envs.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/ae2aa98b", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/ae2aa98b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/0f0c8433", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/0f0c8433>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definitions.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/78e935bf", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/78e935bf>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definition.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/definitions/definition.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/758cf23f", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/758cf23f>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/parse-allow-scripts-list.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/@npmcli/config/lib/parse-allow-scripts-list.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/e71b9b19", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/e71b9b19>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/ci-info/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/ci-info/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/ci-info/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/ci-info/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/b8ae7f8d", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/b8ae7f8d>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/ci-info/vendors.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/ci-info/vendors.json>
+353   sendto(17<socket:[473]>, [{nlmsg_len=20, nlmsg_type=0x12 /* NLMSG_??? */, nlmsg_flags=NLM_F_REQUEST|0x300, nlmsg_seq=1798700484, nlmsg_pid=0}, "\x00\x00\x00\x00"], 20, 0, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 20
+353   sendto(17<socket:[473]>, [{nlmsg_len=20, nlmsg_type=0x16 /* NLMSG_??? */, nlmsg_flags=NLM_F_REQUEST|0x300, nlmsg_seq=1798700485, nlmsg_pid=0}, "\x00\x00\x00\x00"], 20, 0, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 20
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/node-gyp/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/node-gyp/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/node-gyp/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/npm-usage.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/npm-usage.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/bd1f064f", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/bd1f064f>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/cmd-list.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/cmd-list.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/9ccf5632", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/9ccf5632>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/log-file.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/log-file.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/9c2a21eb", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/9c2a21eb>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/fs-minipass/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/fs-minipass/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/fs-minipass/lib/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/fs-minipass/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/ecc4bf5b", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/ecc4bf5b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/minipass/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/minipass/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/minipass/dist/commonjs/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/minipass/dist/commonjs/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/minipass/dist/commonjs/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/minipass/dist/commonjs/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4a7f67b1", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4a7f67b1>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/format.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/format.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/c5596213", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/c5596213>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/timers.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/timers.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4652bac2", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4652bac2>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/display.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/display.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/8cee33a3", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/8cee33a3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/explain-eresolve.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/explain-eresolve.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/2bc0d199", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/2bc0d199>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/explain-dep.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/explain-dep.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/8840590a", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/8840590a>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/output-error.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/lib/utils/output-error.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/a6305dfb", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/a6305dfb>
+353   openat(AT_FDCWD</home/dev/project>, "/etc/localtime", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/share/zoneinfo/", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff72fbf468, parent_tid=0xffff72fbf110, exit_signal=0, stack=0xffff727b0000, stack_size=0x80e920, tls=0xffff72fbf760} => {parent_tid=[360]}, 88) = 360
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff727af468, parent_tid=0xffff727af110, exit_signal=0, stack=0xffff71fa0000, stack_size=0x80e920, tls=0xffff727af760} => {parent_tid=[361]}, 88) = 361
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff71f9f468, parent_tid=0xffff71f9f110, exit_signal=0, stack=0xffff71790000, stack_size=0x80e920, tls=0xffff71f9f760} => {parent_tid=[362]}, 88) = 362
+353   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff7178f468, parent_tid=0xffff7178f110, exit_signal=0, stack=0xffff70f80000, stack_size=0x80e920, tls=0xffff7178f760} => {parent_tid=[363]}, 88) = 363
+360   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/npmrc", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/npmrc>
+363   openat(AT_FDCWD</home/dev/project>, "/home/dev/project/.npmrc", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+361   openat(AT_FDCWD</home/dev/project>, "/home/dev/.npmrc", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+360   openat(AT_FDCWD</home/dev/project>, "/etc/npmrc", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/chalk/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/utils/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/supports-color/package.json", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/supports-color/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/chalk/source/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/e66acb74", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/e66acb74>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/supports-color/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/supports-color/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/23c95ffc", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/23c95ffc>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/vendor/ansi-styles/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/vendor/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/vendor/supports-color/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/vendor/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/vendor/ansi-styles/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/vendor/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/package.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/vendor/ansi-styles/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/chalk/source/vendor/ansi-styles/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/fabf3bdc", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/fabf3bdc>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/vendor/supports-color/index.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/chalk/source/vendor/supports-color/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/3f3308c6", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/3f3308c6>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/chalk/source/utilities.js", O_RDONLY|O_CLOEXEC) = 17</usr/lib/node_modules/npm/node_modules/chalk/source/utilities.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d149043c", O_RDONLY|O_CLOEXEC) = 17</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/d149043c>
+353   openat(AT_FDCWD</home/dev/project>, "/home/dev/.npm/_logs/2026-12-31T07_01_24_827Z-debug-0.log", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0666) = 17</home/dev/.npm/_logs/2026-12-31T07_01_24_827Z-debug-0.log>
+363   openat(AT_FDCWD</home/dev/project>, "/home/dev/.npm/_logs", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 18</home/dev/.npm/_logs>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/commands/start.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/lib/commands/start.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/718da0fd", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/lifecycle-cmd.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/lib/lifecycle-cmd.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/8484945e", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/base-cmd.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/lib/base-cmd.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/9b798567", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/9b798567>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/package-json/package.json", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/package-json/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/index.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/6c301b7e", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/6c301b7e>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/json-parse-even-better-errors/package.json", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/json-parse-even-better-errors/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/json-parse-even-better-errors/lib/index.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/json-parse-even-better-errors/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/35ff1778", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/35ff1778>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/update-dependencies.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/update-dependencies.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/fa91102b", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/fa91102b>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/update-scripts.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/update-scripts.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/de16f5cb", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/de16f5cb>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/update-workspaces.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/update-workspaces.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/263f0e14", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/263f0e14>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/normalize.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/normalize.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/563aaba5", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/563aaba5>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/semver/functions/clean.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/semver/functions/clean.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/158a58e3", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/158a58e3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/read-package.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/read-package.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/923b43eb", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/923b43eb>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/sort.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/package-json/lib/sort.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/ae5cd13f", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/ae5cd13f>
+361   openat(AT_FDCWD</home/dev/project>, "/home/dev/project/package.json", O_RDONLY|O_CLOEXEC) = 18</home/dev/project/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/cli/update-notifier.js", O_RDONLY|O_CLOEXEC) = 19</usr/lib/node_modules/npm/lib/cli/update-notifier.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/59c632ba", O_RDONLY|O_CLOEXEC) = 19</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/59c632ba>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/lib/commands/run.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/lib/commands/run.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4911ab20", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/4911ab20>
+362   openat(AT_FDCWD</home/dev/project>, "/home/dev/project/package.json", O_RDONLY|O_CLOEXEC) = 18</home/dev/project/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/package.json", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/run-script/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/run-script.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/run-script.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/391c424a", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/391c424a>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/run-script-pkg.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/run-script-pkg.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/1e880b66", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/1e880b66>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/make-spawn-args.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/make-spawn-args.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/99b6a49a", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/99b6a49a>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/set-path.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/set-path.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/7d43326e", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/7d43326e>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/promise-spawn/package.json", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/promise-spawn/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/promise-spawn/lib/index.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/promise-spawn/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/bec154b0", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/bec154b0>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/which/package.json", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/which/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/which/lib/index.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/which/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/804cf119", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/804cf119>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/isexe/package.json", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/isexe/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/isexe/dist/commonjs/package.json", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/isexe/dist/commonjs/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/isexe/dist/commonjs/index.min.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/isexe/dist/commonjs/index.min.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/efdce4e3", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/efdce4e3>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/promise-spawn/lib/escape.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/promise-spawn/lib/escape.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/1f9b0e5c", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/1f9b0e5c>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/package-envs.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/package-envs.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/86d3f244", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/86d3f244>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/node-gyp/package.json", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/node-gyp/package.json>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/node-gyp/lib/index.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/node-gyp/lib/index.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/16e14a72", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/16e14a72>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/signal-manager.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/signal-manager.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/c4aca27d", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/c4aca27d>
+353   openat(AT_FDCWD</home/dev/project>, "/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/validate-options.js", O_RDONLY|O_CLOEXEC) = 18</usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/validate-options.js>
+353   openat(AT_FDCWD</home/dev/project>, "/tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/cb39fc8b", O_RDONLY|O_CLOEXEC) = 18</tmp/node-compile-cache/v22.23.2-arm64-2b4477fa-1000/cb39fc8b>
+362   openat(AT_FDCWD</home/dev/project>, "/home/dev/project/package.json", O_RDONLY|O_CLOEXEC) = 18</home/dev/project/package.json>
+353   clone(child_stack=0xffffe7a623e0, flags=CLONE_VM|CLONE_VFORK|SIGCHLD) = 364
+364   +++ exited with 0 +++
+353   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=364, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+353   clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffff8d483000, stack_size=0x9000}, 88 <unfinished ...>
+365   execve("/home/dev/project/node_modules/.bin/sh", ["sh", "-c", "node index.js"], 0xaaab0933d7a0 /* 32 vars */) = -1 ENOENT (No such file or directory)
+353   <... clone3 resumed>)             = 365
+365   +++ exited with 127 +++
+353   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=365, si_uid=1000, si_status=127, si_utime=0, si_stime=0} ---
+353   clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffff8d483000, stack_size=0x9000}, 88 <unfinished ...>
+366   execve("/home/dev/node_modules/.bin/sh", ["sh", "-c", "node index.js"], 0xaaab0933d7a0 /* 32 vars */) = -1 ENOENT (No such file or directory)
+353   <... clone3 resumed>)             = 366
+366   +++ exited with 127 +++
+354   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=366, si_uid=1000, si_status=127, si_utime=0, si_stime=0} ---
+353   clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffff8d483000, stack_size=0x9000}, 88 <unfinished ...>
+367   execve("/home/node_modules/.bin/sh", ["sh", "-c", "node index.js"], 0xaaab0933d7a0 /* 32 vars */) = -1 ENOENT (No such file or directory)
+353   <... clone3 resumed>)             = 367
+367   +++ exited with 127 +++
+354   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=367, si_uid=1000, si_status=127, si_utime=0, si_stime=0} ---
+353   clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffff8d483000, stack_size=0x9000}, 88 <unfinished ...>
+368   execve("/node_modules/.bin/sh", ["sh", "-c", "node index.js"], 0xaaab0933d7a0 /* 32 vars */) = -1 ENOENT (No such file or directory)
+353   <... clone3 resumed>)             = 368
+368   +++ exited with 127 +++
+354   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=368, si_uid=1000, si_status=127, si_utime=0, si_stime=0} ---
+353   clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffff8d483000, stack_size=0x9000}, 88 <unfinished ...>
+369   execve("/usr/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin/sh", ["sh", "-c", "node index.js"], 0xaaab0933d7a0 /* 32 vars */) = -1 ENOENT (No such file or directory)
+353   <... clone3 resumed>)             = 369
+369   +++ exited with 127 +++
+354   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=369, si_uid=1000, si_status=127, si_utime=0, si_stime=0} ---
+353   clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffff8d483000, stack_size=0x9000}, 88 <unfinished ...>
+370   execve("/usr/local/bin/sh", ["sh", "-c", "node index.js"], 0xaaab0933d7a0 /* 32 vars */) = -1 ENOENT (No such file or directory)
+353   <... clone3 resumed>)             = 370
+370   +++ exited with 127 +++
+354   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=370, si_uid=1000, si_status=127, si_utime=0, si_stime=0} ---
+353   clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffff8d483000, stack_size=0x9000}, 88 <unfinished ...>
+371   execve("/usr/bin/sh", ["sh", "-c", "node index.js"], 0xaaab0933d7a0 /* 32 vars */ <unfinished ...>
+353   <... clone3 resumed>)             = 371
+371   <... execve resumed>)             = 0
+371   openat(AT_FDCWD</home/dev/project>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libcrypt.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libcrypt.so.1.1.0>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libm.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libm.so.6>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libc.so.6>
+371   execve("/usr/bin/node", ["node", "index.js"], 0xaaab1183a638 /* 34 vars */) = 0
+371   openat(AT_FDCWD</home/dev/project>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libz.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libz.so.1.4>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libuv.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libuv.so.1.0.0>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libbrotlidec.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libbrotlidec.so.1.2.1>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libbrotlienc.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libbrotlienc.so.1.2.1>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libcares.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libcares.so.2.19.8>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libnghttp2.so.14", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libnghttp2.so.14.31.0>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libcrypto.so.3", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libcrypto.so.3>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libssl.so.3", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libssl.so.3>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libicui18n.so.78", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libicui18n.so.78.3>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libicuuc.so.78", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libicuuc.so.78.3>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libstdc++.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libstdc++.so.6.0.36>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libm.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libm.so.6>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libgcc_s.so.1>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libc.so.6>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libbrotlicommon.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libbrotlicommon.so.1.2.1>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/libicudata.so.78", O_RDONLY|O_CLOEXEC) = 3</usr/lib/libicudata.so.78.3>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/share/icu/78.3/icudt78l.dat", O_RDONLY) = 3</usr/share/icu/78.3/icudt78l.dat>
+371   openat(AT_FDCWD</home/dev/project>, "/etc/ssl/openssl.cnf", O_RDONLY) = 3</etc/ssl/openssl.cnf>
+371   openat(AT_FDCWD</home/dev/project>, "/etc/ssl/ca.cnf", O_RDONLY) = 4</etc/ssl/ca.cnf>
+371   openat(AT_FDCWD</home/dev/project>, "/usr/lib/ossl-modules-3/legacy.so", O_RDONLY|O_CLOEXEC) = 3</usr/lib/ossl-modules-3/legacy.so>
+371   openat(AT_FDCWD</home/dev/project>, "/proc/version_signature", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+371   io_uring_setup(256, {flags=IORING_SETUP_NO_SQARRAY, sq_thread_cpu=0, sq_thread_idle=0}) = -1 ENOSYS (Function not implemented)
+371   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff9a0ef468, parent_tid=0xffff9a0ef110, exit_signal=0, stack=0xffff998e0000, stack_size=0x80e920, tls=0xffff9a0ef760} => {parent_tid=[372]}, 88) = 372
+372   io_uring_setup(256, {flags=IORING_SETUP_NO_SQARRAY, sq_thread_cpu=0, sq_thread_idle=0}) = -1 ENOSYS (Function not implemented)
+371   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff998df468, parent_tid=0xffff998df110, exit_signal=0, stack=0xffff990d0000, stack_size=0x80e920, tls=0xffff998df760} => {parent_tid=[373]}, 88) = 373
+371   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff990cf468, parent_tid=0xffff990cf110, exit_signal=0, stack=0xffff988c0000, stack_size=0x80e920, tls=0xffff990cf760} => {parent_tid=[374]}, 88) = 374
+371   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff988bf468, parent_tid=0xffff988bf110, exit_signal=0, stack=0xffff980b0000, stack_size=0x80e920, tls=0xffff988bf760} => {parent_tid=[375]}, 88) = 375
+371   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff93fff468, parent_tid=0xffff93fff110, exit_signal=0, stack=0xffff937f0000, stack_size=0x80e920, tls=0xffff93fff760} => {parent_tid=[376]}, 88) = 376
+371   io_uring_setup(256, {flags=IORING_SETUP_NO_SQARRAY, sq_thread_cpu=0, sq_thread_idle=0}) = -1 ENOSYS (Function not implemented)
+371   openat(AT_FDCWD</home/dev/project>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 17</proc/371/cgroup>
+371   openat(AT_FDCWD</home/dev/project>, "/sys/fs/cgroup//memory.max", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+371   openat(AT_FDCWD</home/dev/project>, "/sys/fs/cgroup//memory.high", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+371   openat(AT_FDCWD</home/dev/project>, "/proc/meminfo", O_RDONLY|O_CLOEXEC) = 17</proc/meminfo>
+371   openat(AT_FDCWD</home/dev/project>, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 17</proc/371/maps>
+371   clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff9802f468, parent_tid=0xffff9802f110, exit_signal=0, stack=0xffff98000000, stack_size=0x2e920, tls=0xffff9802f760} => {parent_tid=[377]}, 88) = 377
+371   openat(AT_FDCWD</home/dev/project>, "/home/dev/project/package.json", O_RDONLY|O_CLOEXEC) = 17</home/dev/project/package.json>
+371   openat(AT_FDCWD</home/dev/project>, "/home/dev/project/index.js", O_RDONLY|O_CLOEXEC) = 17</home/dev/project/index.js>
+371   openat(AT_FDCWD</home/dev/project>, "/home/dev/project/node_modules/good-helper/package.json", O_RDONLY|O_CLOEXEC) = 17</home/dev/project/node_modules/good-helper/package.json>
+371   openat(AT_FDCWD</home/dev/project>, "/home/dev/project/node_modules/good-helper/index.js", O_RDONLY|O_CLOEXEC) = 17</home/dev/project/node_modules/good-helper/index.js>
+371   openat(AT_FDCWD</home/dev/project>, "/etc/resolv.conf", O_RDONLY) = 17</etc/resolv.conf>
+371   openat(AT_FDCWD</home/dev/project>, "/etc/nsswitch.conf", O_RDONLY) = 17</etc/nsswitch.conf>
+371   openat(AT_FDCWD</home/dev/project>, "/etc/netsvc.conf", O_RDONLY) = -1 ENOENT (No such file or directory)
+371   openat(AT_FDCWD</home/dev/project>, "/etc/svc.conf", O_RDONLY) = -1 ENOENT (No such file or directory)
+371   openat(AT_FDCWD</home/dev/project>, "/dev/null", O_RDONLY|O_CLOEXEC) = 17</dev/null>
+377   +++ killed by SIGKILL +++
+376   +++ killed by SIGKILL +++
+375   +++ killed by SIGKILL +++
+374   +++ killed by SIGKILL +++
+373   +++ killed by SIGKILL +++
+372   +++ killed by SIGKILL +++
+363   +++ killed by SIGKILL +++
+362   +++ killed by SIGKILL +++
+361   +++ killed by SIGKILL +++
+360   +++ killed by SIGKILL +++
+359   +++ killed by SIGKILL +++
+371   +++ killed by SIGKILL +++
+358   +++ killed by SIGKILL +++
+357   +++ killed by SIGKILL +++
+356   +++ killed by SIGKILL +++
+355   +++ killed by SIGKILL +++
+354   +++ killed by SIGKILL +++
+353   +++ killed by SIGKILL +++

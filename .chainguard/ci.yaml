@@ -19,7 +19,7 @@ checks:
       report: { path: out-taster }
     script: |
       mkdir -p /tmp/engine
-      if git cat-file -e "$CHAINGUARD_BASE_REVISION:taster/run.mjs"; then
+      if git cat-file -e "$CHAINGUARD_BASE_REVISION:taster/run.mjs" 2>/dev/null; then
         git archive "$CHAINGUARD_BASE_REVISION" taster | tar -x -C /tmp/engine
       else
         cp -r taster /tmp/engine/
@@ -44,3 +44,8 @@ checks:
     outputs:
       result: { path: out-thief-install }
     script: node fixtures/check.mjs thief-install
+  entry-point:
+    timeout: 5m
+    network:
+      egress: [registry.npmjs.org]
+    script: node fixtures/check-entry.mjs

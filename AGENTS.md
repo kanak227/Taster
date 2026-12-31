@@ -20,7 +20,7 @@ Where they disagree, `PLAN.md` wins, except that nothing overrides the rules bel
 
 ## Current state
 
-Milestone 0 is finished. Milestone 1 (engine and verdict, clone mode only) is in progress. Update this section when a milestone is finished.
+Milestone 0 is finished. Milestone 1 (engine and verdict, clone mode only) is built and waiting for approval. A changed `package-lock.json` gives `untested` until milestone 2 adds update testing. Update this section when a milestone is finished.
 
 ## Rules
 
