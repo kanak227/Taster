@@ -22,6 +22,12 @@ export function current(pkg, lock, name) {
   return { exact: /^\d+\.\d+\.\d+[\w.+-]*$/.test(wanted ?? ''), version: lock?.packages?.[`node_modules/${name}`]?.version ?? null };
 }
 
+/** Name the real versions, because "latest" means nothing later. Lockfile text is used only if it is a plain version. */
+export function updateTitle({ name, version }, before, after) {
+  const plain = (v) => /^\d+\.\d+\.\d+[\w.+-]{0,40}$/.test(v ?? '');
+  return `Update ${name}${plain(before) ? ` from ${before}` : ''} to ${plain(after) ? after : version}`;
+}
+
 /** Hash the committed bytes, which are what the VM sees, not the Windows working copy. */
 const lockHashOf = (cwd) => `sha256:${createHash('sha256').update(execFileSync('git', ['show', 'HEAD:package-lock.json'], { cwd, maxBuffer: 64 * 1024 * 1024 })).digest('hex')}`;
 
@@ -79,13 +85,14 @@ export async function update({ spec, cwd = process.cwd(), dryRun = false, log = 
     }
     const after = current(read('package.json'), read('package-lock.json'), wanted.name);
     if (after.version === before.version) throw new Error(`the project already uses ${wanted.name} ${before.version}`);
+    const title = updateTitle(wanted, before.version, after.version);
     t.needGit('could not stage the update', 'add', 'package.json', 'package-lock.json');
-    t.needGit('could not commit the update', 'commit', '-m', `Update ${wanted.name} to ${wanted.version}`);
+    t.needGit('could not commit the update', 'commit', '-m', title);
     committed = true;
     if (dryRun) return { dryRun: true, branch };
     t.needGit('could not push the update', 'push', '-u', 'origin', branch);
     const url = t.needGh('could not open the pull request', 'pr', 'create', '--base', from, '--head', branch,
-      '--title', `Update ${wanted.name} to ${wanted.version}`, '--body', 'Opened by Taster to test this update in a VM. Do not merge until the `taster` check passes.')
+      '--title', title, '--body', 'Opened by Taster to test this update in a VM. Do not merge until the `taster` check passes.')
       .split('\n').map((l) => l.trim()).find((l) => /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/.test(l));
     if (!url) throw new Error('GitHub did not return the pull request address');
     log(`Opened ${url}`);
